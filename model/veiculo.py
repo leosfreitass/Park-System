@@ -1,31 +1,21 @@
-class Veiculo:
-    def __init__(self, placa, modelo):
-        self.placa = placa
-        self.modelo = modelo
+from abc import ABC, abstractmethod
+
+class Veiculo(ABC):
+    def __init__(self, placa, modelo): # Quando carro for instanciado ele deverá receber como parâmetro placa e modelo
         
+        self._placa = placa # atributo protegido -> Como só existe o "get", o Python não deixa atribuir, e o atributo vira somente leitura. 
+        # Se você quisesse permitir mudar, com validação, escreveria um @saldo.setter. 
+        # A placa de um veículo não deveria mudar depois que ele é criado, então "somente leitura" é a justificativa real aqui.
+        # mas e se a pessoa tiver anotado errado a placa? Como faz pra modificar?
+        self._modelo = modelo
+    
+    @property
+    def placa(self):
+        return self._placa
 
+    def modelo(self):
+        return self._modelo
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-# from abc import ABC, abstractmethod
-
-
-# class Veiculo(ABC):
-#     def __init__(self, placa, modelo):
-#         self.placa = placa
-#         self.modelo = modelo
-
-#     @abstractmethod
-#     def calcular_tarifa(self, horas):
-#         pass
+    @abstractmethod
+    def calcular_tarifa(self, horas):
+        pass
