@@ -1,22 +1,35 @@
 class Vaga:
     def __init__(self, numero):
-        self.numero = numero
-        self.ocupada = False 
-        self.veiculo = None
+        self._numero = numero
+        self._ocupada = False
+        self._veiculo = None  # vaga vazia
 # Define os atributos da classe vaga, o que ela precisa pra funcionar. Mas de onde está vindo veículo? Veiculo é recebido por atributo? Não deveria ser uma instância da classe Veiculo?
 
+
+    @property # porque essa função virou property?
+    def numero(self):
+        return self._numero
+
+    @property # porque essa função virou property?
+    def ocupada(self):
+        return self._ocupada
+
+    @property # porque essa função virou property? Pq existe uma função pra veículo
+    def veiculo(self):
+        return self._veiculo
+
     def ocupar(self, veiculo):
-        if self.ocupada:
-            raise ValueError(f"A vaga {self.numero} já está ocupada. ")
-            # no Python, não precisa escrever algo como if ocupada = True ...
-        self.veiculo = veiculo # Quando vaga passa a ter valor True, o método ocupar recebe qual veículo está ocupando como parâmetro. Mas então pq na definição de vaga digo que ela recebe veiculo como atributo?
-        self.ocupada = True # se a vaga não está ocupada, ela recebe True pra indicar que ela foi ocupada em tempo de execução.
-    
-    
+        if self._ocupada:
+            raise ValueError(f"A vaga {self._numero} já está ocupada.")
+        # no Python, não precisa escrever algo como if ocupada = True 
+        self._veiculo = veiculo # Quando vaga passa a ter valor True, o método ocupar recebe qual veículo está ocupando como parâmetro. Mas então pq na definição de vaga digo que ela recebe veiculo como atributo?
+        self._ocupada = True # se a vaga não está ocupada, ela recebe True pra indicar que ela foi ocupada em tempo de execução.
+            
+
     def liberar(self):
-        if not self.ocupada:
-            raise ValueError(f"A vaga {self.numero} já está livre.")
-        veiculo = self.veiculo # O que isso está fazendo, está tirando o valor do veículo e substituindo por None?
-        self.veiculo = None # está dizendo que self.veiculo recebe None e depois retorna o valor da função?
-        self.ocupada = False
+        if not self._ocupada:
+            raise ValueError(f"A vaga {self._numero} já está livre.")
+        veiculo = self._veiculo  #  O que isso está fazendo, está tirando o valor do veículo e substituindo por None? - guarda antes de esvaziar
+        self._veiculo = None # está dizendo que self.veiculo recebe None e depois retorna o valor da função?
+        self._ocupada = False
         return veiculo
