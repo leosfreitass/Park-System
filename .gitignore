@@ -8,3 +8,4 @@ venv/
 historico.json
 teste.py
 Requisitos.md
+tests/

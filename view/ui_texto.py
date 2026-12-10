@@ -24,12 +24,12 @@ def menu():
         try:
             if opcao == "1":
                 nome = input("Nome do cliente: ")
-                tipo = input("Tipo (comum/vip/mensalista): ").lower()
+                tipo = input(f"Tipo ({'/'.join(ctrl.tipos_cliente())}): ").lower()
                 cliente = ctrl.cadastrar_cliente(nome, tipo)
                 print(f"Cliente {cliente.nome} cadastrado como {tipo}.")
 
             elif opcao == "2":
-                tipo = input("Tipo do veículo (carro/moto/caminhao): ").lower()
+                tipo = input(f"Tipo do veículo ({'/'.join(ctrl.tipos_veiculo())}): ").lower()
                 placa = input("Placa: ")
                 modelo = input("Modelo: ")
                 nome_cliente = input("Nome do cliente (já cadastrado): ")

@@ -1,4 +1,6 @@
 class Vaga:
+    """Uma vaga física: só sabe se está ocupada e por qual veículo."""
+
     def __init__(self, numero):
         self._numero = numero
         self._ocupada = False

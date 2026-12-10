@@ -1,13 +1,21 @@
-import json
 from datetime import datetime
 
 from model.vaga import Vaga
 
 
 class Estacionamento:
-    def __init__(self, total_vagas=10):
+    """Regras do estacionamento: vagas, entrada, saída, cobrança e relatório.
+
+    Não sabe nada de arquivos: quem salva o histórico é o repository.
+    """
+
+    def __init__(self, total_vagas=10, historico=None):
         self._vagas = [Vaga(i + 1) for i in range(total_vagas)]  # composição
-        self._historico = []
+        self._historico = list(historico) if historico else []
+
+    @property
+    def historico(self):
+        return list(self._historico)  # cópia: quem lê não consegue alterar o original
 
     def _obter_vaga(self, numero_vaga):
         if numero_vaga < 1 or numero_vaga > len(self._vagas):
@@ -32,6 +40,9 @@ class Estacionamento:
         })
 
     def retirar(self, numero_vaga, horas):
+        # valida antes de liberar a vaga: entrada inválida não pode tirar o carro
+        if horas < 0:
+            raise ValueError("As horas estacionadas não podem ser negativas.")
         vaga = self._obter_vaga(numero_vaga)
         veiculo = vaga.liberar()
         # polimorfismo 1: cada tipo de veículo calcula a sua tarifa
@@ -70,7 +81,3 @@ class Estacionamento:
             r["valor_pago"] for r in self._historico if r["acao"] == "saida"
         )
         return {"ocupadas": ocupadas, "livres": livres, "faturamento": faturamento}
-
-    def salvar_historico(self, arquivo="historico.json"):
-        with open(arquivo, "w", encoding="utf-8") as f:
-            json.dump(self._historico, f, indent=4, ensure_ascii=False)
