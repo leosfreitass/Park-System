@@ -13,6 +13,7 @@ class Veiculo(ABC):
     def placa(self):
         return self._placa
 
+    @property
     def modelo(self):
         return self._modelo
 
