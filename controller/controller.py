@@ -9,27 +9,18 @@ from repository.cliente_repository import ClienteRepository
 from repository.historico_repository import HistoricoRepository
 
 
-# ÚNICO ponto de extensão dos tipos: para criar um novo tipo de cliente basta
-# criar a classe (com seu TIPO) e acrescentá-la nesta tupla. A view, as
-# mensagens de erro e a persistência se adaptam sozinhas.
-# Para criar um novo tipo, basta criar a classe e acrescentar uma linha aqui.
+
 CLASSES_CLIENTE = (ClienteComum, ClienteVip, ClienteMensalista)
 TIPOS_CLIENTE = {classe.TIPO: classe for classe in CLASSES_CLIENTE}
-# ISSO É UMA CONSTANTE QUE É UM DICIONÁRIO? QUE A CHAVE GUARDA O VALOR QUE É UMA INSTANCIAÇÃO DA CLASSE RESPECTIVA A CHAVE QUE SERÁ USADA?
-
-# dicionário: a chave (texto digitado) aponta para a CLASSE; só será
-# instanciada (com parênteses) quando o veículo for criado.
 TIPOS_VEICULO = {"carro": Carro, "moto": Moto, "caminhao": Caminhao}
 
 
 class Controller:
     def __init__(self, historico_repo=None, cliente_repo=None):
-        # repositórios podem ser injetados (útil em testes); por padrão, JSON
         self.__historico_repo = historico_repo or HistoricoRepository()
         self.__cliente_repo = cliente_repo or ClienteRepository()
         self.__estacionamento = Estacionamento(historico=self.__historico_repo.carregar())
-        self.__clientes = self._carregar_clientes()  # nome em minúsculas -> Cliente
-
+        self.__clientes = self._carregar_clientes()
     def _carregar_clientes(self):
         clientes = {}
         for item in self.__cliente_repo.carregar():

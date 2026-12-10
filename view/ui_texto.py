@@ -40,7 +40,7 @@ def menu():
             elif opcao == "3":
                 vaga = ler_inteiro("Número da vaga: ")
                 horas = ler_inteiro("Horas estacionado: ")
-                r = ctrl.retirar_veiculo(vaga, horas) # pq a saída de returar_veículo é um dicionário?
+                r = ctrl.retirar_veiculo(vaga, horas)
                 print(f"\nVeículo {r['placa']} retirado.")
                 print(f"Cliente: {r['cliente']} ({r['tipo_cliente']})")
                 print(f"Tarifa calculada: R$ {r['tarifa']:.2f}")

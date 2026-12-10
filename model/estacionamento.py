@@ -4,11 +4,6 @@ from model.vaga import Vaga
 
 
 class Estacionamento:
-    """Regras do estacionamento: vagas, entrada, saída, cobrança e relatório.
-
-    Não sabe nada de arquivos: quem salva o histórico é o repository.
-    """
-
     def __init__(self, total_vagas=10, historico=None):
         self.__vagas = [Vaga(i + 1) for i in range(total_vagas)]  # composição
         self.__historico = list(historico) if historico else []
