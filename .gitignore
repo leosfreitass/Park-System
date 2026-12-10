@@ -6,6 +6,8 @@ venv/
 .idea/
 .vscode/
 historico.json
+clientes.json
 teste.py
 Requisitos.md
 tests/
+dados/
