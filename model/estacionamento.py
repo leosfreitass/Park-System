@@ -5,12 +5,12 @@ from model.vaga import Vaga
 
 class Estacionamento:
     def __init__(self, total_vagas=10, historico=None):
-        self.__vagas = [Vaga(i + 1) for i in range(total_vagas)]  # composição
+        self.__vagas = [Vaga(i + 1) for i in range(total_vagas)]
         self.__historico = list(historico) if historico else []
 
     @property
     def historico(self):
-        return list(self.__historico)  # cópia: quem lê não consegue alterar o original
+        return list(self.__historico)
 
     def _obter_vaga(self, numero_vaga):
         if numero_vaga < 1 or numero_vaga > len(self.__vagas):

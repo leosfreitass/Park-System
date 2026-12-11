@@ -2,10 +2,10 @@ from abc import ABC, abstractmethod
 
 
 class Veiculo(ABC):
-    def __init__(self, placa, modelo, cliente):  # Quando carro for instanciado ele deverá receber como parâmetro placa e modelo
-        self._placa = placa # atributo protegido -> Como só existe o "get", o Python não deixa atribuir, e o atributo vira somente leitura. 
+    def __init__(self, placa, modelo, cliente):  
+        self._placa = placa 
         self._modelo = modelo
-        self._cliente = cliente  # o veículo tem um cliente (o dono)
+        self._cliente = cliente  
 
     @property
     def placa(self):

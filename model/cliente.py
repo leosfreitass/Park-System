@@ -2,14 +2,6 @@ from abc import ABC, abstractmethod
 
 
 class Cliente(ABC):
-    """Molde de todos os clientes do estacionamento.
-
-    É abstrata porque não existe "cliente genérico": só os tipos concretos
-    (comum, VIP, mensalista) podem ser criados. Cada tipo decide, por conta
-    própria, quanto desconta (polimorfismo).
-    """
-
-    # Chave usada no cadastro e na persistência. Cada subclasse define a sua.
     TIPO = None
 
     def __init__(self, nome):

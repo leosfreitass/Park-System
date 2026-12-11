@@ -6,8 +6,6 @@ PASTA_DADOS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 
 
 class JsonRepository:
-    """Base dos repositórios: a única classe que sabe ler e gravar arquivos JSON."""
-
     def __init__(self, arquivo):
         self._arquivo = arquivo
 
